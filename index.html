@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a2a5e">
+<title>ايزي رايت | كتابة امتحانات وملازم وصفحات</title>
+<meta name="description" content="خدمة كتابة امتحانات وملازم وصفحات. اختار الخدمة، حدد العدد، والسعر يظهر لك على طول، والطلب يوصل على واتساب.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;min-height:100vh;
+    font-family:"Cairo","Tajawal","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    color:#16203a;line-height:1.6;
+    background:#eef1f8;
+    background-image:radial-gradient(900px 420px at 82% -8%,#dde5ff 0%,rgba(221,229,255,0) 68%),
+                     radial-gradient(700px 380px at 0% 20%,#e8ecff 0%,rgba(232,236,255,0) 70%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 46px}
+
+  /* ---------- top bar ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 16px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#22336b,#3d54a8);box-shadow:0 8px 18px -8px rgba(34,51,107,.75)}
+  .mark svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .brand-name{font-weight:800;font-size:18px;line-height:1.25}
+  .brand-sub{font-size:12px;color:#6b7796;line-height:1.3;margin-top:1px}
+  .top-wa{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#0f7a4f;
+    background:#e6f8ee;border:1px solid #c6eeda;padding:8px 13px;border-radius:999px;text-decoration:none}
+  .top-wa svg{width:15px;height:15px;fill:#0f7a4f}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:26px;padding:30px 24px 26px;color:#fff;
+    background:linear-gradient(145deg,#1a2a5e 0%,#2c3f88 56%,#475bad 100%);
+    box-shadow:0 22px 40px -22px rgba(26,42,94,.85)}
+  .hero::after{content:"";position:absolute;bottom:-90px;left:-50px;width:240px;height:240px;border-radius:50%;
+    background:rgba(255,255,255,.07)}
+  .hero::before{content:"";position:absolute;top:-70px;left:34%;width:170px;height:170px;border-radius:50%;
+    background:rgba(255,255,255,.06)}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(21px,5.6vw,30px);line-height:1.5;font-weight:800;letter-spacing:-.3px}
+  .hero p{position:relative;margin:0;font-size:14.5px;color:#d6ddf7;max-width:36em}
+  .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:12.5px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+    padding:7px 13px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- sections ---------- */
+  .h2{display:flex;align-items:center;gap:8px;margin:26px 2px 12px;font-size:16px;font-weight:800;color:#2b3559}
+  .h2 .dot{width:7px;height:7px;border-radius:50%;background:#3b4ea2;flex:0 0 auto}
+
+  /* ---------- services ---------- */
+  .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .svc{position:relative;appearance:none;font-family:inherit;cursor:pointer;background:#fff;
+    border:2px solid #e3e8f4;border-radius:18px;padding:16px 6px 14px;text-align:center;color:#16203a;
+    box-shadow:0 10px 20px -16px rgba(22,32,58,.8);transition:transform .15s,border-color .15s,background .15s}
+  .svc:active{transform:scale(.975)}
+  .svc .ico{width:40px;height:40px;margin:0 auto 9px;border-radius:13px;display:grid;place-items:center;background:#eef2ff;transition:background .15s}
+  .svc .ico svg{width:21px;height:21px;stroke:#3b4ea2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+  .svc .nm{font-size:15px;font-weight:800;line-height:1.3}
+  .svc .pr{margin-top:4px}
+  .svc .pr b{display:block;font-size:13px;font-weight:800;color:#2b3559;line-height:1.35}
+  .svc .pr i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#8c97ab;line-height:1.45}
+  .svc[aria-pressed="true"]{border-color:#3b4ea2;background:#f5f7ff;box-shadow:0 14px 26px -18px rgba(59,78,162,.95)}
+  .svc[aria-pressed="true"] .ico{background:#3b4ea2}
+  .svc[aria-pressed="true"] .ico svg{stroke:#fff}
+  .svc[aria-pressed="true"]::after{content:"";position:absolute;top:9px;left:9px;width:14px;height:14px;border-radius:50%;
+    background:#3b4ea2;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+
+  /* ---------- calculator ---------- */
+  .calc{margin-top:16px;background:#fff;border-radius:22px;padding:18px;border:1px solid #e8ecf6;
+    box-shadow:0 20px 40px -30px rgba(22,32,58,.9)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .lbl{font-size:12.5px;color:#7b86a3;font-weight:700;margin-bottom:2px}
+  .val{font-size:16.5px;font-weight:800}
+  .unit{font-size:13px;font-weight:800;color:#8a5b00;background:#fff5dd;border:1px solid #ffe3ab;
+    padding:7px 12px;border-radius:999px;white-space:nowrap}
+  .qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #eef1f8}
+  .step{display:flex;align-items:center;gap:7px;direction:ltr}
+  .step button{width:42px;height:42px;border-radius:13px;border:1px solid #dfe5f3;background:#f6f8ff;color:#2b3559;
+    font-size:21px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1;padding:0}
+  .step button:active{background:#e8edff}
+  .step input{width:70px;height:42px;text-align:center;font-size:18px;font-weight:800;border:1px solid #dfe5f3;
+    border-radius:13px;font-family:inherit;color:#16203a;background:#fff;padding:0;appearance:textfield;-moz-appearance:textfield}
+  .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .hint{margin:12px 0 0;font-size:12.5px;color:#7b86a3;min-height:20px}
+  .total{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px dashed #dbe2f2}
+  .t-lbl{font-size:14px;font-weight:800;color:#2b3559}
+  .t-num{font-size:31px;font-weight:900;color:#1a2a5e;letter-spacing:-.5px;line-height:1.1}
+  .t-num small{font-size:14px;font-weight:700;color:#7b86a3;margin-right:5px}
+
+  /* ---------- fields ---------- */
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:#6b7796;margin-bottom:6px}
+  .field input,.field textarea{width:100%;font-family:inherit;font-size:14.5px;color:#16203a;background:#fff;
+    border:1.5px solid #e3e8f4;border-radius:14px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .field input:focus,.field textarea:focus{border-color:#3b4ea2;box-shadow:0 0 0 4px rgba(59,78,162,.12)}
+  .field textarea{min-height:86px;resize:vertical;line-height:1.6}
+  .field .opt{color:#a3adc4;font-weight:600}
+
+  /* ---------- order ---------- */
+  .order{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;height:58px;border-radius:18px;
+    background:linear-gradient(180deg,#2ed573,#17a94f);color:#fff;font-size:17px;font-weight:900;text-decoration:none;
+    box-shadow:0 18px 30px -16px rgba(23,169,79,.85);transition:transform .12s,filter .15s}
+  .order:active{transform:scale(.99)}
+  .order svg{width:24px;height:24px;fill:#fff;flex:0 0 auto}
+  .order.disabled{background:#dbe1ec;color:#8c97ab;box-shadow:none;pointer-events:none}
+  .order.disabled svg{fill:#8c97ab}
+  .note{margin:10px 2px 0;text-align:center;font-size:12.5px;color:#7b86a3}
+
+  /* ---------- steps ---------- */
+  .steps{margin-top:26px;background:#fff;border-radius:20px;padding:16px 18px;border:1px solid #e8ecf6}
+  .steps .h2{margin:0 0 6px}
+  .stepitem{display:flex;gap:12px;padding:10px 0;align-items:flex-start}
+  .stepitem + .stepitem{border-top:1px solid #f1f4fb}
+  .num{flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#eef2ff;color:#3b4ea2;
+    font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .stepitem b{display:block;font-size:14px;font-weight:800}
+  .stepitem span{font-size:12.5px;color:#7b86a3}
+
+  footer{margin-top:26px;text-align:center;font-size:12.5px;color:#8c97ab;line-height:2}
+  footer b{color:#3b4ea2;font-weight:800}
+  footer a{color:#0f7a4f;text-decoration:none;font-weight:800}
+
+  @media (max-width:400px){
+    .qty-row{flex-direction:column;align-items:stretch;gap:10px}
+    .step{justify-content:space-between}
+    .step input{flex:1;width:auto}
+    .row{gap:8px}
+    .unit{font-size:12px;padding:6px 10px}
+  }
+
+  @media (min-width:560px){
+    .hero{padding:36px 32px 32px}
+    .svc{padding:18px 8px 16px}
+    .svc .nm{font-size:16px}
+    .calc{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4"/><path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z"/><path d="M13 7.5l3.5 3.5"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">ايزي رايت</div>
+        <div class="brand-sub">خدمة كتابة وتنسيق</div>
+      </div>
+    </div>
+    <a class="top-wa" href="https://wa.me/201008193851" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.05-.52-.1-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41Z"/></svg>
+      واتساب
+    </a>
+  </div>
+
+  <section class="hero">
+    <h1>امتحانك وملزمتك مكتوبة ومنسقة، بشكل يليق بيك</h1>
+    <p>اختار الخدمة، حدد العدد، والسعر يظهر لك على طول. تدوس اطلب، والطلب يوصلك جاهز على واتساب.</p>
+    <div class="chips">
+      <span class="chip">امتحان ١٥ جنيه</span>
+      <span class="chip">ملزمة من ٥ جنيه للورقة</span>
+      <span class="chip">صفحة من ٥ جنيه</span>
+    </div>
+  </section>
+
+  <div class="h2"><span class="dot"></span>اختار الخدمة</div>
+  <div class="svcs" id="svcs">
+    <button class="svc" type="button" data-svc="exam" aria-pressed="true">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+      <span class="nm">امتحان</span>
+      <span class="pr"><b>١٥ جنيه</b><i>لكل امتحان</i></span>
+    </button>
+    <button class="svc" type="button" data-svc="booklet" aria-pressed="false">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H18v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 5.5v15"/><path d="M9 7h5M9 10.5h5"/></svg></span>
+      <span class="nm">ملزمة</span>
+      <span class="pr"><b>من ٥ جنيه</b><i>للورقة</i></span>
+    </button>
+    <button class="svc" type="button" data-svc="page" aria-pressed="false">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+      <span class="nm">صفحة</span>
+      <span class="pr"><b>من ٥ جنيه</b><i>للصفحة</i></span>
+    </button>
+  </div>
+
+  <section class="calc">
+    <div class="row">
+      <div>
+        <div class="lbl">الخدمة</div>
+        <div class="val" id="svcName">امتحان</div>
+      </div>
+      <div class="unit"><span id="unitPrice">١٥</span> جنيه / <span id="unitName">امتحان</span></div>
+    </div>
+
+    <div class="qty-row">
+      <div>
+        <div class="lbl">العدد</div>
+        <div class="val" id="qtyLabel">عدد الامتحانات</div>
+      </div>
+      <div class="step">
+        <button type="button" id="minus" aria-label="أقل">−</button>
+        <input id="qty" type="text" inputmode="numeric" autocomplete="off" value="١" aria-label="العدد">
+        <button type="button" id="plus" aria-label="أكتر">+</button>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">سعر الامتحان ١٥ جنيه.</p>
+
+    <div class="total">
+      <span class="t-lbl">الإجمالي</span>
+      <span class="t-num"><span id="total">١٥</span><small>جنيه</small></span>
+    </div>
+  </section>
+
+  <div class="h2"><span class="dot"></span>بياناتك <span style="font-size:12.5px;font-weight:700;color:#a3adc4">(اختياري)</span></div>
+  <div class="field">
+    <label for="name">الاسم</label>
+    <input id="name" type="text" placeholder="اكتب اسمك" autocomplete="name">
+  </div>
+  <div class="field">
+    <label for="notes">ملاحظات</label>
+    <textarea id="notes" placeholder="مثال: الامتحان لمدرسة ابتدائي، مستوى تانية، عايزه على صفحتين"></textarea>
+  </div>
+
+  <a class="order" id="order" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.05-.52-.1-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41Z"/></svg>
+    اطلب على واتساب
+  </a>
+  <p class="note" id="note">هيفتح واتساب برسالة فيها تفاصيل طلبك، ابعت الرسالة وخلاص.</p>
+
+  <section class="steps">
+    <div class="h2"><span class="dot"></span>الطلب في ٣ خطوات</div>
+    <div class="stepitem">
+      <span class="num">١</span>
+      <div><b>اختار الخدمة والعدد</b><span>السعر بيتحسب لوحده وأنت بتختار.</span></div>
+    </div>
+    <div class="stepitem">
+      <span class="num">٢</span>
+      <div><b>دوس اطلب على واتساب</b><span>الرسالة بتوصلك جاهزة فيها نوع الطلب والعدد والإجمالي.</span></div>
+    </div>
+    <div class="stepitem">
+      <span class="num">٣</span>
+      <div><b>ابعت التفاصيل أو الملف</b><span>وبنبدأ الشغل على طول.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <b>ايزي رايت</b> — كتابة امتحانات وملازم وصفحات<br>
+    للتواصل: <a href="https://wa.me/201008193851" target="_blank" rel="noopener"><span dir="ltr" style="display:inline-flex;flex-direction:row;direction:ltr;gap:.35em;unicode-bidi:isolate"><span>٠١٠٠</span><span>٨١٩</span><span>٣٨٥١</span></span></a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var WA = "201008193851";
+
+  var SVC = {
+    exam: {
+      name: "امتحان", unitName: "امتحان", plural: "امتحانات", priceLabel: "سعر الامتحان", qtyLabel: "عدد الامتحانات", max: 100, def: 1,
+      unit: function () { return 15; },
+      hint: function () { return "سعر الامتحان ١٥ جنيه."; }
+    },
+    booklet: {
+      name: "ملزمة", unitName: "ورقة", plural: "ورقات", priceLabel: "سعر الورقة", qtyLabel: "عدد الورقات", max: 200, def: 5,
+      unit: function (q) { return q > 5 ? 5 : 6; },
+      hint: function (q) {
+        return q > 5
+          ? "سعر الورقة ٥ جنيه، لأن الملزمة أكتر من ٥ ورقات."
+          : "سعر الورقة ٦ جنيه. لو زودت عن ٥ ورقات، سعر الورقة يبقى ٥ جنيه.";
+      }
+    },
+    page: {
+      name: "صفحة", unitName: "صفحة", plural: "صفحات", priceLabel: "سعر الصفحة", qtyLabel: "عدد الصفحات", max: 200, def: 1,
+      unit: function (q) { return q > 5 ? 5 : 6; },
+      hint: function (q) {
+        return q > 5
+          ? "سعر الصفحة ٥ جنيه، لأن العدد أكتر من ٥ صفحات."
+          : "الصفحة بتتحسب زي ورقة الملزمة: ٦ جنيه. لو زودت عن ٥ صفحات، تبقى ٥ جنيه.";
+      }
+    }
+  };
+
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+
+  function toAr(v) {
+    return String(v).replace(/[0-9]/g, function (d) { return AR[+d]; });
+  }
+  function toEn(v) {
+    return String(v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+
+  var current = "exam";
+  var qtyBySvc = { exam: 1, booklet: 5, page: 1 };
+
+  var el = {
+    svcs: document.getElementById("svcs"),
+    svcName: document.getElementById("svcName"),
+    unitPrice: document.getElementById("unitPrice"),
+    unitName: document.getElementById("unitName"),
+    qtyLabel: document.getElementById("qtyLabel"),
+    qty: document.getElementById("qty"),
+    minus: document.getElementById("minus"),
+    plus: document.getElementById("plus"),
+    hint: document.getElementById("hint"),
+    total: document.getElementById("total"),
+    name: document.getElementById("name"),
+    notes: document.getElementById("notes"),
+    order: document.getElementById("order"),
+    note: document.getElementById("note")
+  };
+
+  function readQty() {
+    var v = parseInt(toEn(el.qty.value).replace(/[^0-9]/g, ""), 10);
+    if (isNaN(v) || v < 1) return 0;
+    return v;
+  }
+
+  function buildMessage(svc, q, unit, total) {
+    var lines = [
+      "طلب جديد من صفحة ايزي رايت",
+      "",
+      "الخدمة: " + svc.name,
+      "العدد: " + toAr(q) + " " + (q === 1 ? svc.unitName : svc.plural),
+      svc.priceLabel + ": " + toAr(unit) + " جنيه",
+      "الإجمالي: " + toAr(total) + " جنيه"
+    ];
+    var nm = el.name.value.trim();
+    var nt = el.notes.value.trim();
+    if (nm) lines.push("الاسم: " + nm);
+    if (nt) lines.push("ملاحظات: " + nt);
+    return lines.join("\n");
+  }
+
+  function render() {
+    var svc = SVC[current];
+    var q = readQty();
+    var unit = svc.unit(q || 1);
+    var total = q ? unit * q : 0;
+
+    el.svcName.textContent = svc.name;
+    el.unitPrice.textContent = toAr(unit);
+    el.unitName.textContent = svc.unitName;
+    el.qtyLabel.textContent = svc.qtyLabel;
+    el.hint.textContent = svc.hint(q || 1);
+    el.total.textContent = toAr(total);
+
+    if (q) {
+      el.order.classList.remove("disabled");
+      el.order.setAttribute("href", "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage(svc, q, unit, total)));
+      el.note.textContent = "هيفتح واتساب برسالة فيها تفاصيل طلبك، ابعت الرسالة وخلاص.";
+    } else {
+      el.order.classList.add("disabled");
+      el.order.setAttribute("href", "#");
+      el.note.textContent = "حدد العدد الأول عشان تكمل الطلب.";
+    }
+  }
+
+  el.svcs.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".svc") : null;
+    if (!btn) return;
+    var key = btn.getAttribute("data-svc");
+    if (!SVC[key]) return;
+
+    qtyBySvc[current] = readQty() || SVC[current].def;
+    current = key;
+
+    var buttons = el.svcs.querySelectorAll(".svc");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i] === btn ? "true" : "false");
+    }
+
+    el.qty.value = toAr(qtyBySvc[current] || SVC[current].def);
+    render();
+  });
+
+  el.qty.addEventListener("input", function () {
+    var v = readQty();
+    if (v > SVC[current].max) {
+      el.qty.value = toAr(SVC[current].max);
+    }
+    qtyBySvc[current] = readQty();
+    render();
+  });
+
+  el.qty.addEventListener("blur", function () {
+    el.qty.value = toAr(readQty() || SVC[current].def);
+    if (!readQty()) {
+      qtyBySvc[current] = SVC[current].def;
+      render();
+    }
+  });
+
+  el.minus.addEventListener("click", function () {
+    var v = readQty() || SVC[current].def;
+    el.qty.value = toAr(Math.max(1, v - 1));
+    qtyBySvc[current] = readQty();
+    render();
+  });
+
+  el.plus.addEventListener("click", function () {
+    var v = readQty() || 0;
+    el.qty.value = toAr(Math.min(SVC[current].max, v + 1));
+    qtyBySvc[current] = readQty();
+    render();
+  });
+
+  el.qty.addEventListener("focus", function () { this.select(); });
+
+  el.name.addEventListener("input", render);
+  el.notes.addEventListener("input", render);
+
+  el.order.addEventListener("click", function (e) {
+    if (!readQty()) e.preventDefault();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
